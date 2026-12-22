@@ -48,6 +48,7 @@
 #include "brave/components/sponsored_content/sponsored_content_service.h"
 #include "brave/components/webcompat/content/browser/webcompat_exceptions_service.h"
 #include "brave/components/webcompat/core/common/features.h"
+#include "brave/lunar/browser/mcp/lunar_mcp_server.h"
 #include "brave/services/network/public/cpp/system_request_handler.h"
 #include "build/build_config.h"
 #include "chrome/browser/component_updater/component_updater_utils.h"
@@ -249,6 +250,7 @@ void BraveBrowserProcessImpl::Init() {
 
 void BraveBrowserProcessImpl::PreMainMessageLoopRun() {
   BrowserProcessImpl::PreMainMessageLoopRun();
+  lunar::StartMcpServer();  // Lunar
 
   // Upstream initializes network_time_tracker() at PreMainMessageLoopRun()
   // right above. We are ready to init NetworkTimeHelper now.
@@ -259,6 +261,7 @@ void BraveBrowserProcessImpl::PreMainMessageLoopRun() {
 
 #if !BUILDFLAG(IS_ANDROID)
 void BraveBrowserProcessImpl::StartTearDown() {
+  lunar::StopMcpServer();  // Lunar
 #if BUILDFLAG(ENABLE_BRAVE_ADS)
   brave_stats_helper_.reset();
 #endif  // BUILDFLAG(ENABLE_BRAVE_ADS)

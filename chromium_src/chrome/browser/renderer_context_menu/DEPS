@@ -11,4 +11,5 @@ include_rules = [
   "+brave/components/text_recognition/common",
   "+brave/components/tor/buildflags",
   "+brave/components/vector_icons",
+  "+brave/lunar/browser/archive",
 ]

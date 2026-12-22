@@ -9,6 +9,7 @@
 #include <memory>
 #include <vector>
 
+#include "base/files/file_path.h"
 #include "base/memory/raw_ptr.h"
 #include "brave/components/containers/buildflags/buildflags.h"
 #include "chrome/browser/ui/bookmarks/bookmark_context_menu_controller.h"
@@ -80,6 +81,8 @@ class BraveBookmarkContextMenuController
   raw_ptr<BrowserWindowInterface> browser_ = nullptr;
   raw_ptr<PrefService> prefs_ = nullptr;
   raw_ptr<bookmarks::BookmarkModel> bookmark_model_ = nullptr;
+  // Lunar: the saved page "Open saved copy" opens, if offered.
+  base::FilePath lunar_saved_copy_;
 
 #if BUILDFLAG(ENABLE_CONTAINERS)
   std::unique_ptr<containers::ContainersBookmarkMenuModelDelegate>

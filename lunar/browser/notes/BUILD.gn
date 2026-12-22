@@ -1,0 +1,36 @@
+# Copyright (c) 2026 The Lunar Authors. All rights reserved.
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this file,
+# You can obtain one at https://mozilla.org/MPL/2.0/.
+
+source_set("notes") {
+  sources = [
+    "notes_side_panel.cc",
+    "notes_side_panel.h",
+    "notes_ui.cc",
+    "notes_ui.h",
+  ]
+  deps = [
+    "//base",
+    "//brave/components/resources:strings_grit",
+    "//brave/lunar/browser/archive",
+    "//brave/lunar/browser/notes/resources",
+    "//chrome/browser/profiles:profile",
+    "//chrome/browser/ui/browser_window",
+    "//chrome/browser/ui/navigator",
+    "//chrome/browser/ui/select_file_policy",
+    "//chrome/browser/ui/side_panel:side_panel_views_dependent",
+    "//chrome/browser/ui/tabs:tab_strip",
+    "//chrome/browser/ui/views/side_panel",
+    "//chrome/browser/ui/webui:webui_util",
+    "//chrome/browser/ui/webui/top_chrome",
+    "//components/tabs:public",
+    "//content/public/browser",
+    "//content/public/common",
+    "//ui/base",
+    "//ui/shell_dialogs",
+    "//ui/views",
+    "//ui/webui",
+    "//url",
+  ]
+}

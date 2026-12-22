@@ -8,6 +8,7 @@
 #include <utility>
 
 #include "brave/browser/brave_browser_process.h"
+#include "brave/lunar/browser/tabs/lunar_tabs_handler.h"
 #include "brave/browser/misc_metrics/process_misc_metrics.h"
 #include "brave/browser/misc_metrics/profile_misc_metrics_service.h"
 #include "brave/browser/misc_metrics/profile_misc_metrics_service_factory.h"
@@ -168,6 +169,13 @@ void BraveNewTabPageUI::BindInterface(
     searchbox_page_factory_receiver_.reset();
   }
   searchbox_page_factory_receiver_.Bind(std::move(pending_receiver));
+}
+
+void BraveNewTabPageUI::BindInterface(
+    mojo::PendingReceiver<lunar::mojom::TabsHandler> receiver) {
+  lunar_tabs_handler_ = std::make_unique<lunar::LunarTabsHandler>(
+      std::move(receiver), Profile::FromWebUI(web_ui()),
+      web_ui()->GetWebContents());
 }
 
 #if BUILDFLAG(ENABLE_BRAVE_REWARDS)

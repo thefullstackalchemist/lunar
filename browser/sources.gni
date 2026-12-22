@@ -124,6 +124,11 @@ brave_chrome_browser_deps = [
   "//brave/browser/permissions",
   "//brave/browser/policy/handlers",
   "//brave/browser/profiles",
+  "//brave/lunar/browser/archive",  # Lunar
+  "//brave/lunar/browser/mcp",  # Lunar
+  "//brave/lunar/browser/notes",  # Lunar
+  "//brave/lunar/browser/profiles",  # Lunar
+  "//brave/lunar/browser/rover",  # Lunar
   "//brave/browser/renderer_context_menu",
   "//brave/browser/search_engines",
   "//brave/browser/serp_metrics",

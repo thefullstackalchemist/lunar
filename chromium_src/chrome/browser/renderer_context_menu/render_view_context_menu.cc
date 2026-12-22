@@ -33,6 +33,7 @@
 #include "brave/components/speedreader/common/buildflags/buildflags.h"
 #include "brave/components/tor/buildflags/buildflags.h"
 #include "brave/components/vector_icons/vector_icons.h"
+#include "brave/lunar/browser/archive/lunar_highlight.h"  // Lunar
 #include "brave/grit/brave_theme_resources.h"
 #include "chrome/browser/autocomplete/chrome_autocomplete_provider_client.h"
 #include "chrome/browser/profiles/profile.h"
@@ -401,6 +402,8 @@ bool RenderViewContextMenu::IsCommandIdEnabled(int id) const {
 #endif  // BUILDFLAG(ENABLE_AI_CHAT)
     case IDC_ADBLOCK_CONTEXT_BLOCK_ELEMENTS:
       return true;
+    case lunar::kCommandHighlight:  // Lunar
+      return true;
     case IDC_OPEN_IN_CONTAINER:
       return true;
 #if BUILDFLAG(ENABLE_EMAIL_ALIASES)
@@ -414,6 +417,9 @@ bool RenderViewContextMenu::IsCommandIdEnabled(int id) const {
 
 void RenderViewContextMenu::ExecuteCommand(int id, int event_flags) {
   switch (id) {
+    case lunar::kCommandHighlight:  // Lunar
+      lunar::HighlightSelection(GetRenderFrameHost());
+      break;
     case IDC_COPY_CLEAN_LINK: {
       GURL link_url = params_.link_url;
       if (!link_url.is_valid()) {
@@ -953,6 +959,9 @@ void RenderViewContextMenu::InitMenu() {
 #if BUILDFLAG(ENABLE_EMAIL_ALIASES)
   BuildEmailAliasesMenu();
 #endif
+
+  lunar::MaybeAddHighlightItem(&menu_model_, params_,  // Lunar
+                               GetRenderFrameHost());
 }
 
 // static

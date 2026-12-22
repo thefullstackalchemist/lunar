@@ -47,12 +47,10 @@ struct SidebarItem {
     kBookmarks = 3,
     kReadingList = 4,
     kHistory = 5,
-#if BUILDFLAG(ENABLE_PLAYLIST)
+    // Lunar: Playlist when ENABLE_PLAYLIST, otherwise Notes.
     kPlaylist = 6,
-#endif
-#if BUILDFLAG(ENABLE_AI_CHAT)
+    // Lunar: Leo when ENABLE_AI_CHAT, otherwise Rover.
     kChatUI = 7,
-#endif
 #if BUILDFLAG(ENABLE_BRAVE_NEWS)
     kBraveNews = 8,
 #endif
@@ -64,12 +62,8 @@ struct SidebarItem {
 #if BUILDFLAG(ENABLE_BRAVE_WALLET)
       + 1  // kWallet
 #endif
-#if BUILDFLAG(ENABLE_PLAYLIST)
-      + 1  // kPlaylist
-#endif
-#if BUILDFLAG(ENABLE_AI_CHAT)
-      + 1  // kChatUI
-#endif
+      + 1  // kPlaylist (Lunar: Playlist or Notes)
+      + 1  // kChatUI (Lunar: Leo or Rover)
 #if BUILDFLAG(ENABLE_BRAVE_NEWS)
       + 1  // kBraveNews
 #endif

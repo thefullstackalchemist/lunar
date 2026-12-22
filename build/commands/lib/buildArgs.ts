@@ -89,6 +89,9 @@ export function getBuildArgs(config: Config) {
     ] = null
   }
 
+  // Lunar: feature defaults.
+  args['import("//brave/lunar/build/lunar_defaults.gni")'] = null
+
   config.forwardEnvConfigVarsToObject(FORWARD_ENV_CONFIG_VARS_TO_GN_ARGS, args)
 
   if (config.isOfficialBuild()) {

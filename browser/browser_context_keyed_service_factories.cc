@@ -71,6 +71,8 @@
 #include "brave/browser/ui/tabs/shared_pinned_tab_service_factory.h"
 #include "brave/browser/workspaces/workspace_service_factory.h"
 #include "brave/components/commands/common/features.h"
+#include "brave/lunar/browser/archive/lunar_archive_service_factory.h"
+#include "brave/lunar/browser/archive/lunar_notes_service_factory.h"
 #include "chrome/browser/ui/tabs/features.h"
 #else
 #include "brave/browser/brave_shields/filter_list_service_factory.h"
@@ -148,6 +150,8 @@
 namespace brave {
 
 void EnsureBrowserContextKeyedServiceFactoriesBuilt() {
+  lunar::ArchiveServiceFactory::GetInstance();  // Lunar
+  lunar::NotesServiceFactory::GetInstance();    // Lunar
   brave_adaptive_captcha::BraveAdaptiveCaptchaServiceFactory::GetInstance();
 #if BUILDFLAG(ENABLE_BRAVE_ADS)
   brave_ads::AdsServiceFactory::GetInstance();

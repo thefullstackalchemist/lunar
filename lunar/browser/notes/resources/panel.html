@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Notes</title>
+  <link rel="stylesheet" href="panel.css">
+  <script src="panel.js" type="module"></script>
+</head>
+<body>
+  <header>
+    <input id="search" type="search" placeholder="Search notes"
+        aria-label="Search notes">
+    <button id="new-note" class="icon" title="New note" aria-label="New note">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+    </button>
+    <button id="new-folder" class="icon" title="New folder"
+        aria-label="New folder">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+        <path d="M12 10.5v5M9.5 13h5"/>
+      </svg>
+    </button>
+    <span class="divider" aria-hidden="true"></span>
+    <button id="close-panel" class="icon" title="Close" aria-label="Close notes">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </header>
+  <div id="target" title="New notes and folders go here"></div>
+  <div id="tree" role="tree"></div>
+  <div id="results" hidden></div>
+  <div id="status" aria-live="polite"></div>
+  <footer>
+    <button id="folder" title="Use another folder, such as an Obsidian vault">
+      Notes folder…</button>
+    <button id="reset-folder" title="Back to the folder in your profile">
+      Default</button>
+    <div id="folder-path"></div>
+  </footer>
+</body>
+</html>

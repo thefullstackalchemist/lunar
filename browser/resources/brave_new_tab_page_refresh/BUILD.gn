@@ -11,7 +11,9 @@ assert(!is_android)
 transpile_web_ui("resources") {
   entry_points = [ [
         "brave_new_tab_page",
-        rebase_path("brave_new_tab_page.tsx"),
+
+        # Lunar: Lunar's new tab page replaces Brave's.
+        rebase_path("lunar/lunar_new_tab_page.tsx"),
       ] ]
   resource_name = "brave_new_tab_page_refresh"
   imports_from = [
@@ -22,6 +24,7 @@ transpile_web_ui("resources") {
   ]
   deps = [
     "//brave/browser/ui/webui/brave_new_tab_page_refresh:mojom_js",
+    "//brave/lunar/browser/tabs:mojom_js",
 
     # Unconditional for gn check as typescript cannnot yet conditionally import
     # during typecheck.

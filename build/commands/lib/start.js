@@ -74,6 +74,10 @@ const start = (
     if (!passthroughArgs.some((s) => s.startsWith('--disable-features'))) {
       braveArgs.push('--disable-features=DialMediaRouteProvider')
     }
+    // Lunar: dev runs serve MCP on 127.0.0.1:47137 (see lunar_mcp_server.h).
+    if (!passthroughArgs.some((s) => s.startsWith('--enable-features'))) {
+      braveArgs.push('--enable-features=LunarMcpServer')
+    }
   }
 
   // Remove -C and path if present because it is just specifying the location
@@ -93,14 +97,14 @@ const start = (
         process.env.HOME,
         'Library',
         'Application\\ Support',
-        'BraveSoftware',
+        'Lunar',
         options.user_data_dir_name,
       )
     } else if (process.platform === 'win32') {
       assert(process.env.LocalAppData, 'LocalAppData not set')
       userDataDir = path.join(
         process.env.LocalAppData,
-        'BraveSoftware',
+        'Lunar',
         options.user_data_dir_name,
       )
     } else {
@@ -108,7 +112,7 @@ const start = (
       userDataDir = path.join(
         process.env.HOME,
         '.config',
-        'BraveSoftware',
+        'Lunar',
         options.user_data_dir_name,
       )
     }

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Rover</title>
+  <link rel="stylesheet" href="rover.css">
+  <script src="rover.js" type="module"></script>
+</head>
+<body>
+  <header>
+    <span id="status" class="status"></span>
+    <div class="actions">
+      <button id="memory-toggle" class="icon" type="button" aria-expanded="false"
+              title="Memory and data rules" aria-label="Memory and data rules">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 5a3 3 0 0 0-5.6-1.5A3 3 0 0 0 3.5 7a3 3 0 0 0 .3 5 3.5 3.5 0 0 0 2.7 5.4A3 3 0 0 0 12 19z"/>
+          <path d="M12 5a3 3 0 0 1 5.6-1.5A3 3 0 0 1 20.5 7a3 3 0 0 1-.3 5 3.5 3.5 0 0 1-2.7 5.4A3 3 0 0 1 12 19z"/>
+          <path d="M12 5v14M8 9.5a2 2 0 0 0 2 2M16 9.5a2 2 0 0 1-2 2M8.5 15h1.5M15.5 15H14"/>
+        </svg>
+      </button>
+      <button id="clear" class="icon" type="button" title="Clear (Ctrl+L)" aria-label="Clear">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 6h16M10 10v7M14 10v7M6 6l1 13a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-13M9 6V4h6v2"/>
+        </svg>
+      </button>
+      <span class="divider" aria-hidden="true"></span>
+      <button id="close-panel" class="icon" type="button" title="Close"
+              aria-label="Close Rover">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <section id="memory" class="memory" hidden>
+    <p class="hint">What Rover has learned about you. Remove anything you like.</p>
+    <ul id="facts"></ul>
+    <button id="learn" type="button">Learn from my bookmarks and tabs</button>
+
+    <h2>Data rules for this profile</h2>
+    <label class="rule">
+      <input type="checkbox" id="allow-cloud">
+      Allow cloud AI
+    </label>
+    <p id="cloud-hint" class="hint"></p>
+    <label for="blocked" class="hint">Sites Rover never sees, one per line:</label>
+    <textarea id="blocked" rows="3" placeholder="mybank.com"></textarea>
+    <button id="save-blocked" type="button">Save sites</button>
+
+    <h2>Models</h2>
+    <label for="ollama-model" class="hint">Local model (Ollama):</label>
+    <input id="ollama-model" type="text" spellcheck="false">
+    <label for="openrouter-model" class="hint">Cloud model (OpenRouter), used only if cloud AI is allowed:</label>
+    <input id="openrouter-model" type="text" spellcheck="false">
+    <input id="openrouter-key" type="password" autocomplete="off" spellcheck="false">
+    <button id="save-models" type="button">Save models</button>
+  </section>
+
+  <div id="tidy" class="tidy" hidden>
+    <span id="tidy-text"></span>
+    <button id="tidy-go" type="button">Tidy</button>
+  </div>
+
+  <main id="messages" aria-live="polite"></main>
+
+  <form id="composer">
+    <textarea id="input" rows="1" placeholder="Ask Rover…" autofocus></textarea>
+    <button type="submit" aria-label="Send">↑</button>
+  </form>
+</body>
+</html>

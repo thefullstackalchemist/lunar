@@ -120,6 +120,14 @@ template("brave_extra_paks") {
 
     deps += [ "//brave/browser/resources/brave_recap" ]
 
+    # Lunar: chrome://rover.
+    sources += [ "$root_gen_dir/brave/lunar/browser/rover/resources/lunar_rover_resources.pak" ]
+    deps += [ "//brave/lunar/browser/rover/resources" ]
+
+    # Lunar: chrome://notes.
+    sources += [ "$root_gen_dir/brave/lunar/browser/notes/resources/lunar_notes_resources.pak" ]
+    deps += [ "//brave/lunar/browser/notes/resources" ]
+
     if (is_brave_origin_branded) {
       sources += [ "$root_gen_dir/brave/browser/resources/brave_origin_startup/brave_origin_startup_all.pak" ]
 

@@ -31,6 +31,7 @@
 #include "brave/components/ntp_background_images/common/pref_names.h"
 #include "brave/components/request_otr/common/buildflags/buildflags.h"
 #include "brave/components/tor/buildflags/buildflags.h"
+#include "brave/lunar/browser/profiles/lunar_profiles.h"
 #include "build/build_config.h"
 #include "chrome/browser/browser_process.h"
 #include "chrome/browser/content_settings/host_content_settings_map_factory.h"
@@ -255,6 +256,7 @@ void BraveProfileManager::DoFinalInitForServices(Profile* profile,
   }
 
   perf::MaybeEnableBraveFeaturesServicesAndComponentsForPerfTesting(profile);
+  lunar::SetUpProfile(profile);  // Lunar: General profile and given names.
 #if BUILDFLAG(ENABLE_BRAVE_ADS)
   brave_ads::AdsServiceFactory::GetForProfile(profile);
 #endif  // BUILDFLAG(ENABLE_BRAVE_ADS)

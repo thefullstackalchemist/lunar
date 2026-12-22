@@ -38,12 +38,16 @@
 
 #if BUILDFLAG(ENABLE_PLAYLIST)
 #include "brave/browser/ui/views/side_panel/playlist/playlist_side_panel_coordinator.h"
+#else
+#include "brave/lunar/browser/notes/notes_side_panel.h"  // Lunar
 #endif
 
 #if BUILDFLAG(ENABLE_AI_CHAT)
 #include "brave/browser/ai_chat/ai_chat_service_factory.h"
 #include "brave/browser/ui/side_panel/ai_chat/ai_chat_side_panel_utils.h"
 #include "brave/browser/ui/views/side_panel/ai_chat/ai_chat_side_panel_web_view.h"
+#else
+#include "brave/lunar/browser/rover/rover_side_panel.h"
 #endif
 
 #if BUILDFLAG(ENABLE_BRAVE_NEWS)
@@ -78,6 +82,15 @@ BraveSidePanelCoordinator::BraveSidePanelCoordinator(
           PlaylistSidePanelCoordinator::From(browser)) {
     playlist_coordinator->CreateAndRegisterEntry(global_registry);
   }
+#else
+  // Lunar: Notes, in Playlist's slot.
+  if (browser->GetProfile()->IsRegularProfile()) {
+    global_registry->Register(std::make_unique<SidePanelEntry>(
+        SidePanelEntry::Key(SidePanelEntry::Id::kPlaylist),
+        base::BindRepeating(&lunar::CreateNotesSidePanelView,
+                            browser->GetProfile()),
+        base::NullCallback()));
+  }
 #endif  // BUILDFLAG(ENABLE_PLAYLIST)
 
 #if BUILDFLAG(ENABLE_AI_CHAT)
@@ -93,6 +106,15 @@ BraveSidePanelCoordinator::BraveSidePanelCoordinator(
         base::BindRepeating(&AIChatSidePanelWebView::CreateView,
                             browser->GetProfile(),
                             /*is_tab_associated=*/false),
+        base::NullCallback()));
+  }
+#else
+  // Lunar: Rover.
+  if (browser->GetProfile()->IsRegularProfile()) {
+    global_registry->Register(std::make_unique<SidePanelEntry>(
+        SidePanelEntry::Key(SidePanelEntry::Id::kChatUI),
+        base::BindRepeating(&lunar::CreateRoverSidePanelView,
+                            browser->GetProfile()),
         base::NullCallback()));
   }
 #endif  // BUILDFLAG(ENABLE_AI_CHAT)

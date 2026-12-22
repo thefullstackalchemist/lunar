@@ -38,6 +38,7 @@
 #include "brave/components/brave_vpn/common/buildflags/buildflags.h"
 #include "brave/components/email_aliases/buildflags/buildflags.h"
 #include "brave/components/playlist/core/common/buildflags/buildflags.h"
+#include "brave/lunar/browser/tabs/lunar_tab_rules.h"
 #include "chrome/browser/profiles/profile.h"
 #include "chrome/browser/tab_group_sync/tab_group_sync_service_factory.h"
 #include "chrome/browser/ui/animation/browser_animation_controller.h"
@@ -95,6 +96,10 @@ BraveBrowserWindowFeatures::GetUserDataFactory() {
 
 void BraveBrowserWindowFeatures::Init() {
   auto* profile = browser_->GetProfile();
+
+  if (browser_->GetType() == BrowserWindowInterface::Type::TYPE_NORMAL) {
+    lunar_tab_rules_ = std::make_unique<lunar::LunarTabRules>(*browser_);
+  }
 
 #if BUILDFLAG(ENABLE_BRAVE_REWARDS)
   if (brave_rewards::RewardsServiceFactory::GetForProfile(profile)) {
@@ -261,6 +266,7 @@ void BraveBrowserWindowFeatures::InitPostWindowConstruction() {
 }
 
 void BraveBrowserWindowFeatures::TearDownPreBrowserWindowDestruction() {
+  lunar_tab_rules_.reset();
   shields_help_bubble_controller_.reset();
   tab_cycling_controller_.reset();
   peek_controller_.reset();

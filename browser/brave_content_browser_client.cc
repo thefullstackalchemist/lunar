@@ -837,6 +837,7 @@ void BraveContentBrowserClient::RegisterTrustedWebUIInterfaceBrokers(
   auto ntp_refresh_registration =
       registry.ForWebUI<BraveNewTabPageUI>()
           .Add<brave_new_tab_page_refresh::mojom::NewTabPageHandler>()
+          .Add<lunar::mojom::TabsHandler>()  // Lunar
 #if BUILDFLAG(ENABLE_BRAVE_REWARDS)
           .Add<brave_rewards::mojom::RewardsPageHandler>()
 #endif

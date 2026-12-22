@@ -1,0 +1,26 @@
+{
+  "name": "lunar-rover",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Rover, Lunar's AI: LangGraph agents behind Lunar's side panel, using Lunar's MCP server.",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "chat": "node src/cli.ts",
+    "serve": "node src/server.ts",
+    "check": "tsc"
+  },
+  "dependencies": {
+    "@langchain/core": "1.5.4",
+    "@langchain/langgraph": "1.7.7",
+    "@langchain/mcp-adapters": "2.0.3",
+    "@langchain/openai": "1.8.7",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "typescript": "7.0.2"
+  }
+}

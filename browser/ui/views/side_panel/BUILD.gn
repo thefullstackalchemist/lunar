@@ -81,6 +81,8 @@ source_set("side_panel_impl") {
       "//brave/browser/ui/side_panel/ai_chat",
       "//brave/browser/ui/views/side_panel/ai_chat",
     ]
+  } else {
+    deps += [ "//brave/lunar/browser/rover" ]  # Lunar: Rover's panel.
   }
 
   if (enable_brave_news) {
@@ -100,6 +102,9 @@ source_set("side_panel_impl") {
 
   if (enable_playlist_webui) {
     deps += [ "//brave/browser/ui/views/side_panel/playlist" ]
+  }
+  if (!enable_playlist) {
+    deps += [ "//brave/lunar/browser/notes" ]  # Lunar: Notes' panel.
   }
 }
 

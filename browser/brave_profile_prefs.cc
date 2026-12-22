@@ -61,6 +61,9 @@
 #include "brave/components/tor/buildflags/buildflags.h"
 #include "brave/components/web_discovery/buildflags/buildflags.h"
 #include "brave/components/webcompat_reporter/common/pref_names.h"
+#include "brave/lunar/browser/archive/lunar_notes_service.h"  // Lunar
+#include "brave/lunar/browser/mcp/lunar_mcp_server.h"
+#include "brave/lunar/browser/rover/rover_agent.h"  // Lunar
 #include "build/build_config.h"
 #include "chrome/browser/new_tab_page/prefs/ntp_pref_names.h"
 #include "chrome/browser/prefetch/pref_names.h"
@@ -427,6 +430,9 @@ void RegisterProfilePrefsForMigration(
 }
 
 void RegisterProfilePrefs(user_prefs::PrefRegistrySyncable* registry) {
+  lunar::RegisterMcpProfilePrefs(registry);    // Lunar
+  lunar::RegisterNotesProfilePrefs(registry);  // Lunar
+  lunar::RegisterRoverProfilePrefs(registry);  // Lunar
   brave_shields::BraveShieldsWebContentsObserver::RegisterProfilePrefs(
       registry);
 

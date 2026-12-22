@@ -1,0 +1,27 @@
+# Copyright (c) 2026 The Lunar Authors. All rights reserved.
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this file,
+# You can obtain one at https://mozilla.org/MPL/2.0/.
+
+source_set("now_playing") {
+  sources = [
+    "now_playing_view.cc",
+    "now_playing_view.h",
+  ]
+  deps = [
+    "//base",
+    "//brave/components/vector_icons",
+    "//chrome/browser/profiles:profile",
+    "//chrome/browser/ui/browser_window",
+    "//chrome/browser/ui/tabs:tab_strip",
+    "//components/favicon/content",
+    "//components/tabs:public",
+    "//content/public/browser",
+    "//services/media_session/public/mojom",
+    "//ui/base",
+    "//ui/color",
+    "//ui/events",
+    "//ui/gfx",
+    "//ui/views",
+  ]
+}

@@ -45,6 +45,7 @@
 #include "brave/components/speedreader/common/buildflags/buildflags.h"
 #include "brave/components/tor/buildflags/buildflags.h"
 #include "brave/components/web_discovery/buildflags/buildflags.h"
+#include "brave/lunar/browser/profiles/lunar_profiles.h"
 #include "build/build_config.h"
 #include "chrome/common/pref_names.h"
 #include "components/metrics/metrics_pref_names.h"
@@ -80,6 +81,7 @@
 #endif
 
 #if BUILDFLAG(ENABLE_TOR)
+#include "brave/components/tor/pref_names.h"
 #include "brave/components/tor/tor_profile_service.h"
 #endif
 
@@ -176,6 +178,7 @@ void RegisterLocalStatePrefsForMigration(PrefRegistrySimple* registry) {
 }
 
 void RegisterLocalStatePrefs(PrefRegistrySimple* registry) {
+  lunar::RegisterLocalStatePrefs(registry);  // Lunar
   brave_shields::RegisterPrefsForAdBlockService(registry);
   // `kStatsReportingEnabled` is the user/policy-facing opt-in for anonymous
   // usage pings. It is read by other systems (privacy settings UI, policy
@@ -200,6 +203,8 @@ void RegisterLocalStatePrefs(PrefRegistrySimple* registry) {
 #endif
 #if BUILDFLAG(ENABLE_TOR)
   tor::TorProfileService::RegisterLocalStatePrefs(registry);
+  // Lunar: Tor can't download (no update server), so it starts off.
+  registry->SetDefaultPrefValue(tor::prefs::kTorDisabled, base::Value(true));
 #endif
   registry->SetDefaultPrefValue(
       metrics::prefs::kMetricsReportingEnabled,

@@ -694,6 +694,8 @@ source_set("ui") {
       "//brave/browser/ui/views/tabs/accent_color",
       "//brave/browser/ui/views/workspaces",
       "//brave/browser/ui/window_closing_confirm",
+      "//brave/lunar/browser/archive",
+      "//brave/lunar/browser/tabs:shred",
       "//chrome/browser:shell_integration",
       "//chrome/browser/devtools",
       "//chrome/browser/enterprise/watermark:watermark_lib",

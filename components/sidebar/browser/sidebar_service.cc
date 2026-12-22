@@ -532,9 +532,8 @@ std::optional<SidebarItem> SidebarService::GetDefaultPanelItem() const {
 #endif
       SidebarItem::BuiltInItemType::kReadingList,
       SidebarItem::BuiltInItemType::kBookmarks,
-#if BUILDFLAG(ENABLE_PLAYLIST)
+      // Lunar: Playlist or Notes.
       SidebarItem::BuiltInItemType::kPlaylist,
-#endif
   };
 
   std::optional<SidebarItem> default_item;
@@ -753,6 +752,12 @@ SidebarItem SidebarService::GetBuiltInItemForType(
 
       return SidebarItem();
     }
+#else
+    // Lunar: Notes.
+    case SidebarItem::BuiltInItemType::kPlaylist:
+      return SidebarItem::CreateBuiltInItem(
+          SidebarItem::BuiltInItemType::kPlaylist, u"Notes",
+          SidebarItem::PanelType::kSidePanel);
 #endif  // BUILDFLAG(ENABLE_PLAYLIST)
 #if BUILDFLAG(ENABLE_AI_CHAT)
     case SidebarItem::BuiltInItemType::kChatUI: {
@@ -764,6 +769,12 @@ SidebarItem SidebarService::GetBuiltInItemForType(
       }
       return SidebarItem();
     }
+#else
+    // Lunar: Rover.
+    case SidebarItem::BuiltInItemType::kChatUI:
+      return SidebarItem::CreateBuiltInItem(
+          SidebarItem::BuiltInItemType::kChatUI, u"Rover",
+          SidebarItem::PanelType::kSidePanel);
 #endif  // BUILDFLAG(ENABLE_AI_CHAT)
 #if BUILDFLAG(ENABLE_BRAVE_NEWS)
     case SidebarItem::BuiltInItemType::kBraveNews: {

@@ -42,9 +42,8 @@ class SidebarServiceFactory : public BrowserContextKeyedServiceFactory {
   // This is the default display order
   static constexpr auto kDefaultBuiltInItemTypes =
       std::to_array<SidebarItem::BuiltInItemType>({
-#if BUILDFLAG(ENABLE_AI_CHAT)
+          // Lunar: Leo when ENABLE_AI_CHAT, otherwise Rover.
           SidebarItem::BuiltInItemType::kChatUI,
-#endif
 #if BUILDFLAG(ENABLE_BRAVE_TALK)
           SidebarItem::BuiltInItemType::kBraveTalk,
 #endif
@@ -54,9 +53,8 @@ class SidebarServiceFactory : public BrowserContextKeyedServiceFactory {
           SidebarItem::BuiltInItemType::kBookmarks,
           SidebarItem::BuiltInItemType::kReadingList,
           SidebarItem::BuiltInItemType::kHistory,
-#if BUILDFLAG(ENABLE_PLAYLIST)
+          // Lunar: Playlist or Notes.
           SidebarItem::BuiltInItemType::kPlaylist,
-#endif
 #if BUILDFLAG(ENABLE_BRAVE_NEWS)
           SidebarItem::BuiltInItemType::kBraveNews,
 #endif

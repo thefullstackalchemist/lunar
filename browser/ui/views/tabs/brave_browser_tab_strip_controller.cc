@@ -21,6 +21,7 @@
 #include "brave/browser/ui/views/tabs/brave_tab.h"
 #include "brave/browser/ui/views/tabs/brave_tab_strip.h"
 #include "brave/components/tabs/public/tree_tab_node.h"
+#include "brave/lunar/browser/tabs/lunar_shred.h"
 #include "chrome/app/chrome_command_ids.h"
 #include "chrome/browser/defaults.h"
 #include "chrome/browser/profiles/profile.h"
@@ -180,6 +181,11 @@ void BraveBrowserTabStripController::ExecuteContextMenuCommand(
     return;
   }
 
+  if (static_cast<int>(command_id) == lunar::kCommandCloseAndShredSite) {
+    lunar::CloseAndShredSite(tab->GetContents());
+    return;
+  }
+
   BrowserTabStripController::ExecuteContextMenuCommand(tab, command_id,
                                                        event_flags);
 }
@@ -227,6 +233,10 @@ bool BraveBrowserTabStripController::IsContextMenuCommandEnabled(
 
   if (command_id == TabStripModel::CommandCloseDuplicateTabs) {
     return brave::HasDuplicatesOfActiveTab(GetBrowserWindowInterface());
+  }
+
+  if (static_cast<int>(command_id) == lunar::kCommandCloseAndShredSite) {
+    return lunar::CanShredSite(tab->GetContents());
   }
 
   if (command_id == TabStripModel::CommandShowVerticalTabs) {

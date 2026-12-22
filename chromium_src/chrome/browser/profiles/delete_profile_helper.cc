@@ -3,11 +3,14 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this file,
  * You can obtain one at https://mozilla.org/MPL/2.0/. */
 
+#include "chrome/browser/profiles/delete_profile_helper.h"
+
 #include <string_view>
 
 #include "base/logging.h"
 #include "brave/components/sync/service/brave_sync_service_impl.h"
 #include "chrome/browser/signin/identity_manager_factory.h"
+#include "chrome/common/chrome_constants.h"
 #include "chrome/browser/sync/sync_service_factory.h"
 #include "components/signin/public/identity_manager/identity_manager.h"
 #include "components/sync/service/sync_user_settings.h"
@@ -60,8 +63,29 @@ bool StopSyncIfActive(Profile* profile, const char* func_name) {
 #define HasPrimaryAccount(LEVEL) \
   HasPrimaryAccount(LEVEL) && StopSyncIfActive(profile, __func__)
 
+// Lunar: the upstream function becomes MaybeScheduleProfileForDeletion_
+// ChromiumImpl, wrapped below. The header declared both names above.
+#define MaybeScheduleProfileForDeletion \
+  MaybeScheduleProfileForDeletion_ChromiumImpl
+
 #include <chrome/browser/profiles/delete_profile_helper.cc>
+
+#undef MaybeScheduleProfileForDeletion
 
 #undef HasPrimaryAccount
 #undef IdentityManager
 #pragma clang diagnostic pop
+
+// Lunar: the General profile (the initial profile) can't be deleted, from any
+// UI or code path.
+void DeleteProfileHelper::MaybeScheduleProfileForDeletion(
+    const base::FilePath& profile_dir,
+    ProfileLoadedCallback callback,
+    ProfileMetrics::ProfileDelete deletion_source) {
+  if (profile_dir.BaseName().value() == chrome::kInitialProfile) {
+    LOG(ERROR) << "Lunar: the General profile can't be deleted.";
+    return;
+  }
+  MaybeScheduleProfileForDeletion_ChromiumImpl(profile_dir, std::move(callback),
+                                               deletion_source);
+}

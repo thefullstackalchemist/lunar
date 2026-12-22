@@ -7,6 +7,7 @@ import fs from 'fs-extra'
 import path from 'node:path'
 import config from './config.ts'
 import l10nUtil from './l10nUtil.ts'
+import lunarBranding from './lunarBranding.js'
 import * as Log from './log.ts'
 import util from './util.ts'
 
@@ -318,15 +319,14 @@ const update = () => {
       'text_defaults_md.css',
     ),
   ])
-  // Replace chrome dark logo with channel specific brave logo.
+  // Replace chrome dark logo with the Lunar logo.
   fileMap.add([
     path.join(
       config.braveCoreDir,
-      'node_modules',
-      '@brave',
-      'nala',
+      'lunar',
+      'branding',
       'icons',
-      config.getBraveLogoIconName(),
+      'brave-icon-release-color.svg',
     ),
     path.join(
       config.srcDir,
@@ -439,7 +439,16 @@ const update = () => {
         path.relative(source, sourceFile),
       )
       sourceFile = channelSpecificSourceFiles[destinationFile] || sourceFile
-      if (
+      const lunarContent = lunarBranding.transform(sourceFile)
+      if (lunarContent !== null) {
+        if (
+          !fs.existsSync(destinationFile)
+          || fs.readFileSync(destinationFile, 'utf8') !== lunarContent
+        ) {
+          fs.outputFileSync(destinationFile, lunarContent)
+          Log.detail(sourceFile + ' copied (Lunar) to ' + destinationFile)
+        }
+      } else if (
         !fs.existsSync(destinationFile)
         || util.calculateFileChecksum(sourceFile)
           !== util.calculateFileChecksum(destinationFile)
@@ -449,6 +458,8 @@ const update = () => {
       }
     }
   }
+
+  lunarBranding.writeBraveGeneratedResources(braveAppDir, chromeAppDir)
 
   if (config.targetOS === 'android') {
     let braveOverwrittenFiles = new Set()

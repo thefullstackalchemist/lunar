@@ -1,0 +1,48 @@
+// Copyright (c) 2026 The Lunar Authors. All rights reserved.
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this file,
+// You can obtain one at https://mozilla.org/MPL/2.0/.
+
+module lunar.mojom;
+
+import "url/mojom/url.mojom";
+
+// An open tab in the current profile, for the new tab page's tab list.
+struct OpenTab {
+  int32 id;
+  string title;
+  url.mojom.Url url;
+  bool pinned;
+  bool audible;
+  // The window's active tab.
+  bool active;
+  int32 window_id;
+  // The folder (tab group) the tab is in; empty strings if none. The color is
+  // a tab group color name, such as "blue".
+  string group_id;
+  string group_title;
+  string group_color;
+  // The page has a note in chrome://notes.
+  bool has_note;
+};
+
+interface TabsPage {
+  // Any tab was added, removed, moved or changed title/URL.
+  OnTabsChanged();
+};
+
+interface TabsHandler {
+  SetPage(pending_remote<TabsPage> page);
+
+  // Open tabs, most recently used first, excluding the calling page's tab.
+  GetOpenTabs() => (array<OpenTab> tabs);
+
+  // Switches to the tab and focuses its window.
+  ActivateTab(int32 id);
+
+  CloseTab(int32 id);
+
+  // Opens chrome://notes: in a new tab at tab `id`'s page note, or with `id`
+  // 0, in place of the calling page.
+  OpenNotes(int32 id);
+};

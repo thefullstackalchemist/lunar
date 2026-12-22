@@ -45,6 +45,7 @@ source_set("profiles") {
     "//brave/browser/misc_metrics",
     "//brave/browser/perf",
     "//brave/browser/request_otr",
+    "//brave/lunar/browser/profiles",
     "//brave/components/ai_chat/core/common/buildflags",
     "//brave/components/brave_ads/buildflags",
     "//brave/components/brave_rewards/core/buildflags",

@@ -75,7 +75,7 @@ constexpr auto kCommandIcons =
         {IDC_RECENT_TABS_NO_DEVICE_TABS, &kLeoSmartphoneLaptopIcon},
 
         // The `Help` submenu
-        {IDC_ABOUT, &kLeoBraveIconMonochromeIcon},
+        {IDC_ABOUT, &kLeoInfoOutlineIcon},  // Lunar: no Brave logo.
         {IDC_HELP_PAGE_VIA_MENU, &kLeoHelpOutlineIcon},
         {IDC_SHOW_BRAVE_WEBCOMPAT_REPORTER, &kLeoWarningTriangleOutlineIcon},
 

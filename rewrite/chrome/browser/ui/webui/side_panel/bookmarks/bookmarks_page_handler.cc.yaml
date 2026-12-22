@@ -13,3 +13,12 @@ substitutions:
     rename_class:
       class_name: BookmarksSidePanelUI
       rename: BookmarksSidePanelUI_ChromiumImpl
+  - description: |-
+      Lunar: a hook after the side panel bookmark menu's "Open…" items.
+
+      Defined in chromium_src/.../bookmarks_page_handler.cc, it adds "Open
+      saved copy" for pages saved in Lunar's archive. Anchored on the
+      non-price-tracking menu, where "Edit" follows.
+    regex:
+      re_pattern: '(AddItem\(IDC_BOOKMARK_BAR_OPEN_SPLIT_VIEW\);\n    \}\n)(    AddSeparator\(ui::NORMAL_SEPARATOR\);\n\n    AddItem\(\(bookmarks)'
+      replace: '\1    LUNAR_BOOKMARKS_SIDE_PANEL_MENU_ITEMS\n\2'

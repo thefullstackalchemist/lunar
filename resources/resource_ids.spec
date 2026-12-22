@@ -33,7 +33,9 @@
     "META": {"sizes": {"includes": [25]}},
     "includes": [53100],
   },
-  "brave/app/brave_generated_resources.grd": {
+  # Lunar: the Lunar-branded copy of brave/app/brave_generated_resources.grd
+  # that branding.js writes; it takes that file's ids.
+  "chrome/app/lunar/brave_generated_resources.grd": {
     "includes": [53120],
     "messages": [53140],
   },
@@ -281,6 +283,16 @@
   "<(SHARED_INTERMEDIATE_DIR)/brave/web-ui-brave_psst_internals/brave_psst_internals.grd": {
     "META": {"sizes": {"includes": [10]}},
     "includes": [54230],
+  },
+  # Lunar: chrome://rover.
+  "<(SHARED_INTERMEDIATE_DIR)/brave/lunar/browser/rover/resources/lunar_rover_resources.grd": {
+    "META": {"sizes": {"includes": [10]}},
+    "includes": [54240],
+  },
+  # Lunar: chrome://notes.
+  "<(SHARED_INTERMEDIATE_DIR)/brave/lunar/browser/notes/resources/lunar_notes_resources.grd": {
+    "META": {"sizes": {"includes": [20]}},
+    "includes": [54250],
   },
   # WARNING: The IDs range is 2^16-1. Check
   # out/<BUILD_TYPE>/gen/brave/resources/brave_resource_ids for how much the

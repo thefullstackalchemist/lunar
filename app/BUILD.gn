@@ -70,7 +70,8 @@ brave_grit("brave_generated_resources_grit") {
     "enable_traffic_control=$enable_traffic_control",
     "enable_psst=$enable_psst",
   ]
-  source = "brave_generated_resources.grd"
+  # Lunar: built from the Lunar-branded copy that branding.js writes.
+  source = "//chrome/app/lunar/brave_generated_resources.grd"
   output_dir = "$root_gen_dir/brave"
   outputs = [
     "grit/brave_generated_resources.h",

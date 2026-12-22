@@ -57,6 +57,11 @@ source_set("internal") {
     deps += [ "//brave/browser/ui/sidebar" ]
   }
 
+  # Lunar: tab rules (sticky folders, review tabs, stale tabs).
+  if (!is_android) {
+    deps += [ "//brave/lunar/browser/tabs" ]
+  }
+
   if (!is_android) {
     deps += [
       "//brave/browser/ui/focus_mode",

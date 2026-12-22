@@ -724,6 +724,16 @@ copy("fonts_copy") {
 }
 
 copy("icons_copy") {
-  sources = rebase_path(leo_icons_sources, ".", leo_icons_base_path)
+  # Lunar: serve Lunar marks in place of the Brave lion icons.
+  _lunar_icons = [
+    "brave-icon-monochrome.svg",
+    "brave-icon-only-face.svg",
+    "brave-icon-outline.svg",
+    "brave-icon-release-color.svg",
+    "social-brave-release-favicon-fullheight-color.svg",
+  ]
+  sources =
+      rebase_path(leo_icons_sources - _lunar_icons, ".", leo_icons_base_path) +
+      rebase_path(_lunar_icons, ".", "//brave/lunar/branding/icons")
   outputs = [ "$brave_resources_extra_grdps_path/icons/{{source_file_part}}" ]
 }

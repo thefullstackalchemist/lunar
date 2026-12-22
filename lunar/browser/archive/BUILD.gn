@@ -1,0 +1,47 @@
+# Copyright (c) 2026 The Lunar Authors. All rights reserved.
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this file,
+# You can obtain one at https://mozilla.org/MPL/2.0/.
+
+source_set("archive") {
+  sources = [
+    "lunar_archive_menu.cc",
+    "lunar_archive_menu.h",
+    "lunar_archive_service.cc",
+    "lunar_archive_service.h",
+    "lunar_archive_service_factory.cc",
+    "lunar_archive_service_factory.h",
+    "lunar_archive_tab_helper.cc",
+    "lunar_archive_tab_helper.h",
+    "lunar_highlight.cc",
+    "lunar_highlight.h",
+    "lunar_notes_service.cc",
+    "lunar_notes_service.h",
+    "lunar_notes_service_factory.cc",
+    "lunar_notes_service_factory.h",
+    "lunar_notes_store.cc",
+    "lunar_notes_store.h",
+  ]
+  deps = [
+    "//base",
+    "//chrome/browser/bookmarks",
+    "//chrome/browser/ui/bookmarks",
+    "//chrome/browser/profiles:profile",
+    "//chrome/app:command_ids",
+    "//chrome/browser/ui/browser_window",
+    "//chrome/browser/ui/navigator",
+    "//chrome/browser/ui/tabs:tab_strip",
+    "//chrome/common",
+    "//components/bookmarks/browser",
+    "//components/keyed_service/content",
+    "//components/prefs",
+    "//components/tabs:public",
+    "//content/public/browser",
+    "//content/public/common",
+    "//crypto",
+    "//net",
+    "//ui/base",
+    "//ui/menus",
+    "//url",
+  ]
+}

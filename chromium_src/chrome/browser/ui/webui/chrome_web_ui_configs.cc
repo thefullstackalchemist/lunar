@@ -22,6 +22,11 @@
 #include "url/gurl.h"
 #include "url/url_constants.h"
 
+#if !BUILDFLAG(IS_ANDROID)
+#include "brave/lunar/browser/notes/notes_ui.h"  // Lunar
+#include "brave/lunar/browser/rover/rover_ui.h"  // Lunar
+#endif
+
 #if BUILDFLAG(ENABLE_AI_CHAT)
 #include "brave/browser/ui/webui/ai_chat/ai_chat_ui.h"
 #include "brave/components/ai_chat/core/common/features.h"
@@ -147,6 +152,9 @@ void RegisterBraveWebUIConfigs() {
   map.AddWebUIConfig(std::make_unique<BraveSettingsUIConfig>());
   map.AddWebUIConfig(std::make_unique<BraveWelcomePageUIConfig>());
   map.AddWebUIConfig(std::make_unique<ShieldsPanelUIConfig>());
+  map.AddWebUIConfig(std::make_unique<lunar::RoverUIConfig>());  // Lunar
+  map.AddWebUIConfig(std::make_unique<lunar::NotesUIConfig>());  // Lunar
+  map.AddWebUIConfig(std::make_unique<lunar::NotesPanelUIConfig>());  // Lunar
 #if BUILDFLAG(ENABLE_SPEEDREADER)
   map.AddWebUIConfig(std::make_unique<SpeedreaderToolbarUIConfig>());
 #endif

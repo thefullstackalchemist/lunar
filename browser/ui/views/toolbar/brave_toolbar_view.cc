@@ -54,6 +54,7 @@
 #include "chrome/browser/ui/views/profiles/avatar_toolbar_button.h"
 #include "chrome/browser/ui/views/tabs/shared/tab_strip_combo_button.h"
 #include "chrome/browser/ui/views/toolbar/browser_app_menu_button.h"
+#include "chrome/browser/ui/views/toolbar/reload_button.h"
 #include "chrome/browser/ui/views/toolbar/toolbar_button.h"
 #include "chrome/browser/ui/views/toolbar/toolbar_divider.h"
 #include "chrome/browser/ui/views/toolbar/toolbar_view.h"
@@ -154,13 +155,6 @@ gfx::Insets CalcLocationBarMargin(int toolbar_width,
   const int location_bar_margin_r =
       location_bar_margin_h + location_bar_center_offset;
   return gfx::Insets::TLBR(0, location_bar_margin_l, 0, location_bar_margin_r);
-}
-
-bool HasMultipleUserProfiles() {
-  ProfileAttributesStorage* profile_storage =
-      &g_browser_process->profile_manager()->GetProfileAttributesStorage();
-  size_t profile_count = profile_storage->GetNumberOfProfiles();
-  return (profile_count != 1);
 }
 
 bool IsAvatarButtonHideable(Profile* profile) {
@@ -374,6 +368,19 @@ void BraveToolbarView::Init() {
     CreateWorkspaceButtonIfNeeded();
   }
 
+  // Lunar: empty-cache-and-hard-reload beside reload, without DevTools.
+  if (reload_) {
+    auto* button = AddChildViewAt(
+        std::make_unique<ToolbarButton>(
+            base::BindRepeating(callback, browser_, IDC_RELOAD_CLEARING_CACHE)),
+        *GetIndexOf(reload_.get()) + 1);
+    const std::u16string tooltip =
+        l10n_util::GetStringUTF16(IDS_RELOAD_MENU_EMPTY_AND_HARD_RELOAD_ITEM);
+    button->SetVectorIcon(kLunarEmptyCacheReloadIcon);
+    button->SetTooltipText(tooltip);
+    button->GetViewAccessibility().SetName(tooltip);
+  }
+
   bookmark_ =
       AddChildViewAt(std::make_unique<BraveBookmarkButton>(base::BindRepeating(
                          callback, browser_, IDC_BOOKMARK_THIS_TAB)),
@@ -519,14 +526,10 @@ void BraveToolbarView::Update(content::WebContents* tab) {
   // Decide whether to show the bookmark button
   UpdateBookmarkVisibility();
 
-  // Remove avatar menu if only a single user profile exists.
-  // Always show if private / tor / guest window, as an indicator.
-  auto* avatar_button = avatar_toolbar_button();
-  if (avatar_button) {
-    auto* profile = browser_->GetProfile();
-    const bool should_show_profile =
-        !IsAvatarButtonHideable(profile) || HasMultipleUserProfiles();
-    avatar_button->SetVisible(should_show_profile);
+  // Lunar: profiles are always in use (there's always General), so the
+  // profile button always shows, unlike Brave which hides it for one profile.
+  if (auto* avatar_button = avatar_toolbar_button()) {
+    avatar_button->SetVisible(true);
   }
 }
 

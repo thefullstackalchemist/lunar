@@ -1,0 +1,32 @@
+# Copyright (c) 2026 The Lunar Authors. All rights reserved.
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this file,
+# You can obtain one at https://mozilla.org/MPL/2.0/.
+
+import("//brave/resources/brave_grit.gni")
+import("//ui/webui/resources/tools/generate_grd.gni")
+
+# chrome://rover's page: plain HTML, CSS and JS, no bundler.
+grd_path = "$target_gen_dir/lunar_rover_resources.grd"
+
+generate_grd("resources_grd") {
+  grd_prefix = "lunar_rover"
+  out_grd = grd_path
+  input_files = [
+    "rover.css",
+    "rover.html",
+    "rover.js",
+  ]
+  input_files_base_dir = rebase_path(".", "//")
+}
+
+brave_grit("resources") {
+  source = grd_path
+  outputs = [
+    "grit/lunar_rover_resources.h",
+    "grit/lunar_rover_resources_map.cc",
+    "grit/lunar_rover_resources_map.h",
+    "lunar_rover_resources.pak",
+  ]
+  deps = [ ":resources_grd" ]
+}

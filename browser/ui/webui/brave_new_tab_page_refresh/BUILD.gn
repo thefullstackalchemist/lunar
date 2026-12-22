@@ -49,6 +49,9 @@ source_set("brave_new_tab_page_refresh") {
     "vpn_facade.h",
   ]
 
+  # Lunar: the header includes lunar_tabs.mojom.h.
+  public_deps = [ "//brave/lunar/browser/tabs" ]
+
   deps = [
     ":mojom",
     "//brave/browser:browser_process",

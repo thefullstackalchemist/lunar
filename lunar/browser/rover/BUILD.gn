@@ -1,0 +1,44 @@
+# Copyright (c) 2026 The Lunar Authors. All rights reserved.
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this file,
+# You can obtain one at https://mozilla.org/MPL/2.0/.
+
+source_set("rover") {
+  sources = [
+    "rover_agent.cc",
+    "rover_agent.h",
+    "rover_memory.cc",
+    "rover_memory.h",
+    "rover_model.cc",
+    "rover_model.h",
+    "rover_side_panel.cc",
+    "rover_side_panel.h",
+    "rover_ui.cc",
+    "rover_ui.h",
+  ]
+
+  deps = [
+    "//base",
+    "//base:i18n",
+    "//brave/components/resources:strings_grit",
+    "//brave/lunar/browser/mcp",
+    "//brave/lunar/browser/rover/resources",
+    "//chrome/browser/profiles:profile",
+    "//chrome/browser/ui/side_panel:side_panel_views_dependent",
+    "//chrome/browser/ui/views/side_panel",
+    "//chrome/browser/ui/webui:webui_util",
+    "//chrome/browser/ui/webui/top_chrome",
+    "//chrome/common:constants",
+    "//components/pref_registry",
+    "//components/prefs",
+    "//content/public/browser",
+    "//content/public/common",
+    "//net",
+    "//services/network/public/cpp",
+    "//services/network/public/mojom",
+    "//ui/base",
+    "//ui/views",
+    "//ui/webui",
+    "//url",
+  ]
+}

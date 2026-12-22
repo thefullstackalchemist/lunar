@@ -49,6 +49,11 @@ aggregate_vector_icons("brave_vector_icons") {
                            ],
                            ".",
                            "//brave/node_modules/@brave/nala/icons-skia")
+
+    # Lunar: reload variants; see lunar/branding/make_reload_icons.py.
+    sources += rebase_path([ "lunar_empty_cache_reload.icon" ],
+                           ".",
+                           "//brave/lunar/app/vector_icons")
   }
 
   if (enable_brave_vpn_panel) {

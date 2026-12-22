@@ -13,6 +13,7 @@
 #include "brave/components/brave_news/common/buildflags/buildflags.h"
 #include "brave/components/brave_rewards/core/buildflags/buildflags.h"
 #include "brave/components/brave_vpn/common/buildflags/buildflags.h"
+#include "brave/lunar/browser/tabs/lunar_tabs.mojom.h"
 #include "components/omnibox/browser/searchbox.mojom.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "mojo/public/cpp/bindings/pending_remote.h"
@@ -66,6 +67,10 @@ class ContextualSearchSessionHandle;
 
 class RealboxHandler;
 
+namespace lunar {
+class LunarTabsHandler;
+}  // namespace lunar
+
 // The Web UI controller for the Brave new tab page.
 class BraveNewTabPageUI : public ui::MojoWebUIController,
                           public searchbox::mojom::PageHandlerFactory {
@@ -86,6 +91,9 @@ class BraveNewTabPageUI : public ui::MojoWebUIController,
   // mojo interface passing the pending receiver that will be internally bound.
   void BindInterface(mojo::PendingReceiver<searchbox::mojom::PageHandlerFactory>
                          pending_receiver);
+
+  // Lunar: open tabs for the new tab page.
+  void BindInterface(mojo::PendingReceiver<lunar::mojom::TabsHandler> receiver);
 
 #if BUILDFLAG(ENABLE_BRAVE_REWARDS)
   void BindInterface(
@@ -153,6 +161,7 @@ class BraveNewTabPageUI : public ui::MojoWebUIController,
   std::unique_ptr<ai_chat::HistoryUIHandler> history_ui_handler_;
   std::unique_ptr<ai_chat::DictationHandler> dictation_handler_;
 #endif
+  std::unique_ptr<lunar::LunarTabsHandler> lunar_tabs_handler_;
   bool was_restored_ = false;
 
   WEB_UI_CONTROLLER_TYPE_DECL();

@@ -32,6 +32,10 @@ class TreeTabSessionManager;
 class WindowClosingConfirmController;
 class WorkspacesBubbleController;
 
+namespace lunar {
+class LunarTabRules;
+}  // namespace lunar
+
 namespace brave_rewards {
 class RewardsPanelCoordinator;
 }  // namespace brave_rewards
@@ -108,6 +112,8 @@ class BraveBrowserWindowFeatures {
   std::unique_ptr<ShieldsHelpBubbleController> shields_help_bubble_controller_;
 
   std::unique_ptr<screenshot::ScreenshotController> screenshot_controller_;
+  // Lunar: tab rules for this window.
+  std::unique_ptr<lunar::LunarTabRules> lunar_tab_rules_;
 
   std::unique_ptr<WorkspacesBubbleController> workspaces_bubble_controller_;
 

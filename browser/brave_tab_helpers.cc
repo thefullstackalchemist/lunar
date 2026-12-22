@@ -15,6 +15,7 @@
 #include "brave/browser/ephemeral_storage/ephemeral_storage_service_factory.h"
 #include "brave/browser/ephemeral_storage/ephemeral_storage_tab_helper.h"
 #include "brave/components/brave_ads/buildflags/buildflags.h"
+#include "brave/lunar/browser/archive/lunar_archive_tab_helper.h"
 #include "chrome/browser/browser_process.h"
 #include "chrome/browser/content_settings/host_content_settings_map_factory.h"
 #include "chrome/browser/content_settings/page_specific_content_settings_delegate.h"
@@ -28,6 +29,7 @@
 namespace brave {
 
 void AttachTabHelpers(content::WebContents* web_contents) {
+  lunar::ArchiveTabHelper::MaybeCreateForWebContents(web_contents);  // Lunar
   // If your TabHelper is related to privacy consider whether it belongs in this
   // method, so it can also be attached to background WebContents.
   AttachPrivacySensitiveTabHelpers(web_contents);

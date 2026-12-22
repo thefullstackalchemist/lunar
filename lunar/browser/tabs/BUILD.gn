@@ -1,0 +1,60 @@
+# Copyright (c) 2026 The Lunar Authors. All rights reserved.
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this file,
+# You can obtain one at https://mozilla.org/MPL/2.0/.
+
+import("//mojo/public/tools/bindings/mojom.gni")
+
+mojom("mojom") {
+  sources = [ "lunar_tabs.mojom" ]
+  public_deps = [ "//url/mojom:url_mojom_gurl" ]
+}
+
+source_set("tabs") {
+  sources = [
+    "lunar_tab_rules.cc",
+    "lunar_tab_rules.h",
+    "lunar_tabs_handler.cc",
+    "lunar_tabs_handler.h",
+  ]
+  public_deps = [ ":mojom" ]
+  deps = [
+    "//base",
+    "//brave/lunar/browser/archive",
+    "//chrome/browser:browser_process",
+    "//chrome/browser/profiles:profile",
+    "//chrome/browser/ui/browser_window",
+    "//chrome/browser/ui/navigator",
+    "//chrome/browser/ui/tabs:tab_enums",
+    "//chrome/browser/ui/tabs:tab_group",
+    "//chrome/browser/ui/tabs:tab_strip",
+    "//chrome/browser/ui/tabs:tab_strip_model_observer",
+    "//components/performance_manager",
+    "//components/prefs",
+    "//components/sessions",
+    "//components/tab_groups",
+    "//components/tabs:public",
+    "//content/public/browser",
+    "//content/public/common",
+    "//third_party/re2",
+    "//ui/base",
+    "//url",
+  ]
+}
+
+source_set("shred") {
+  sources = [
+    "lunar_shred.cc",
+    "lunar_shred.h",
+  ]
+  public_deps = [ "//components/tabs:public" ]
+  deps = [
+    "//base",
+    "//brave/browser/ephemeral_storage",
+    "//brave/components/brave_shields/core/common",
+    "//brave/components/ephemeral_storage",
+    "//content/public/browser",
+    "//net",
+    "//url",
+  ]
+}

@@ -1,0 +1,21 @@
+# Lunar's GN arg defaults, imported into args_generated.gni by
+# build/commands/lib/buildArgs.ts. Turns off Brave's account- and
+# server-backed features (same set Brave Origin disables), except Tor.
+
+enable_ai_chat = false
+enable_brave_ads = false
+enable_brave_education = false
+enable_brave_news = false
+enable_brave_rewards = false
+enable_brave_talk = false
+enable_brave_vpn_v1 = false
+enable_brave_vpn_v2 = false
+enable_brave_wallet = false
+enable_brave_wayback_machine = false
+enable_email_aliases = false
+enable_local_ai = false
+enable_playlist = false
+enable_psst = false
+enable_speedreader = false
+enable_web_discovery = false
+enable_web_discovery_native = false

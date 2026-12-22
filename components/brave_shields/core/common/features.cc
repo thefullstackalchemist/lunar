@@ -66,12 +66,8 @@ BASE_FEATURE(kBraveFarblingTokenReset, base::FEATURE_ENABLED_BY_DEFAULT);
 // When enabled, language headers and APIs may be altered by Brave Shields.
 BASE_FEATURE(kBraveReduceLanguage, base::FEATURE_ENABLED_BY_DEFAULT);
 // When enabled, brave shred feature will be available
-BASE_FEATURE(kBraveShredFeature,
-#if BUILDFLAG(IS_IOS) || BUILDFLAG(IS_ANDROID)
-             base::FEATURE_ENABLED_BY_DEFAULT);
-#else
-             base::FEATURE_DISABLED_BY_DEFAULT);
-#endif
+// Lunar: on for desktop too.
+BASE_FEATURE(kBraveShredFeature, base::FEATURE_ENABLED_BY_DEFAULT);
 // When enabled, brave shred will clear all cache data when shredding.
 BASE_FEATURE(kBraveShredCacheData,
 #if BUILDFLAG(IS_IOS)

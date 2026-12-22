@@ -12,6 +12,7 @@
 #include "brave/app/brave_command_ids.h"
 #include "brave/browser/ui/bookmark/brave_bookmark_prefs.h"
 #include "brave/browser/ui/browser_commands.h"
+#include "brave/lunar/browser/archive/lunar_archive_menu.h"
 #include "chrome/app/chrome_command_ids.h"
 #include "chrome/browser/bookmarks/bookmark_model_factory.h"
 #include "chrome/browser/profiles/profile.h"
@@ -51,6 +52,8 @@ BraveBookmarkContextMenuController::BraveBookmarkContextMenuController(
     CHECK_IS_TEST();
   }
   AddShowAllBookmarksButtonMenu();
+  lunar_saved_copy_ =
+      lunar::MaybeAddOpenSavedCopy(menu_model(), profile, selection);  // Lunar
 #if BUILDFLAG(ENABLE_CONTAINERS)
   if (base::FeatureList::IsEnabled(containers::features::kContainers)) {
     // Get URL of the selected bookmark.
@@ -141,7 +144,8 @@ bool BraveBookmarkContextMenuController::IsCommandIdChecked(
 
 bool BraveBookmarkContextMenuController::IsCommandIdEnabled(
     int command_id) const {
-  if (command_id == IDC_TOGGLE_ALL_BOOKMARKS_BUTTON_VISIBILITY) {
+  if (command_id == IDC_TOGGLE_ALL_BOOKMARKS_BUTTON_VISIBILITY ||
+      command_id == lunar::kCommandOpenSavedCopy) {
     return true;
   }
 
@@ -168,6 +172,9 @@ bool BraveBookmarkContextMenuController::IsCommandIdVisible(
     // returning false if other bookmark node is empty, else true.
     return !bookmark_model_->other_node()->children().empty();
   }
+  if (command_id == lunar::kCommandOpenSavedCopy) {
+    return true;
+  }
 
 #if BUILDFLAG(ENABLE_CONTAINERS)
   if (containers_bookmark_submenu_) {
@@ -191,6 +198,10 @@ void BraveBookmarkContextMenuController::ExecuteCommand(int command_id,
     }
 
     brave::ToggleAllBookmarksButtonVisibility(browser_);
+    return;
+  }
+  if (command_id == lunar::kCommandOpenSavedCopy) {
+    lunar::OpenSavedCopy(browser_, lunar_saved_copy_);
     return;
   }
 

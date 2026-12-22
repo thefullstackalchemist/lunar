@@ -30,6 +30,7 @@
 #include "components/grit/brave_components_strings.h"
 #include "ui/actions/actions.h"
 #include "ui/base/l10n/l10n_util.h"
+#include "ui/base/models/image_model.h"
 #include "ui/gfx/vector_icon_types.h"
 
 #if BUILDFLAG(ENABLE_AI_CHAT)
@@ -128,6 +129,21 @@ void BraveBrowserActions::InitializeBrowserActions() {
             kActionSidePanelShowPlaylist, bwi, true)
             .Build());
   }
+#else
+  // Lunar: Notes, in Playlist's slot.
+  if (profile_->IsRegularProfile()) {
+    root_action_item_->AddChild(
+        actions::ActionItem::Builder(
+            CreateToggleSidePanelActionCallback(
+                SidePanelEntryKey(SidePanelEntryId::kPlaylist), bwi))
+            .SetActionId(kActionSidePanelShowPlaylist)
+            .SetText(u"Notes")
+            .SetTooltipText(u"Notes")
+            .SetImage(ui::ImageModel::FromVectorIcon(kLeoFileEditIcon,
+                                                     ui::kColorIcon))
+            .SetProperty(actions::kActionItemPinnableKey, true)
+            .Build());
+  }
 #endif  // BUILDFLAG(ENABLE_PLAYLIST)
 
 #if BUILDFLAG(ENABLE_PLAYLIST_WEBUI)
@@ -163,6 +179,21 @@ void BraveBrowserActions::InitializeBrowserActions() {
         SidePanelAction(SidePanelEntryId::kChatUI, IDS_CHAT_UI_TITLE,
                         IDS_CHAT_UI_TITLE, kLeoProductBraveLeoIcon,
                         kActionSidePanelShowChatUI, bwi, true)
+            .Build());
+  }
+#else
+  // Lunar: Rover, in regular profiles.
+  if (profile_->IsRegularProfile()) {
+    root_action_item_->AddChild(
+        actions::ActionItem::Builder(
+            CreateToggleSidePanelActionCallback(
+                SidePanelEntryKey(SidePanelEntryId::kChatUI), bwi))
+            .SetActionId(kActionSidePanelShowChatUI)
+            .SetText(u"Rover")
+            .SetTooltipText(u"Rover")
+            .SetImage(ui::ImageModel::FromVectorIcon(kLunarRoverIcon,
+                                                     ui::kColorIcon))
+            .SetProperty(actions::kActionItemPinnableKey, true)
             .Build());
   }
 #endif

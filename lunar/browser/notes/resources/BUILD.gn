@@ -1,0 +1,57 @@
+# Copyright (c) 2026 The Lunar Authors. All rights reserved.
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this file,
+# You can obtain one at https://mozilla.org/MPL/2.0/.
+
+import("//brave/resources/brave_grit.gni")
+import("//ui/webui/resources/tools/generate_grd.gni")
+
+# chrome://notes and chrome://notes-panel: plain HTML, CSS and JS, no bundler.
+grd_path = "$target_gen_dir/lunar_notes_resources.grd"
+codemirror_grdp = "$target_gen_dir/lunar_notes_codemirror.grdp"
+
+# CodeMirror 6, the editor under Obsidian's Live Preview: the copy DevTools
+# already ships, served as codemirror/... . Only the core and Markdown are
+# loaded; the other languages are never imported.
+generate_grd("codemirror_grdp") {
+  grd_prefix = "lunar_notes_codemirror"
+  out_grd = codemirror_grdp
+  input_files = [
+    "chunk/codemirror.js",
+    "chunk/markdown.js",
+    "codemirror.next.js",
+  ]
+  input_files_base_dir = "third_party/devtools-frontend/src/front_end/third_party/codemirror.next/"
+  output_files_base_dir = "codemirror/"
+}
+
+generate_grd("resources_grd") {
+  grd_prefix = "lunar_notes"
+  out_grd = grd_path
+  input_files = [
+    "api.js",
+    "icon.svg",
+    "live.js",
+    "markdown.js",
+    "notes.css",
+    "notes.html",
+    "notes.js",
+    "panel.css",
+    "panel.html",
+    "panel.js",
+  ]
+  input_files_base_dir = rebase_path(".", "//")
+  grdp_files = [ codemirror_grdp ]
+  deps = [ ":codemirror_grdp" ]
+}
+
+brave_grit("resources") {
+  source = grd_path
+  outputs = [
+    "grit/lunar_notes_resources.h",
+    "grit/lunar_notes_resources_map.cc",
+    "grit/lunar_notes_resources_map.h",
+    "lunar_notes_resources.pak",
+  ]
+  deps = [ ":resources_grd" ]
+}

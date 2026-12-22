@@ -1,8 +1,16 @@
 diff --git a/chrome/browser/ui/webui/side_panel/bookmarks/bookmarks_page_handler.cc b/chrome/browser/ui/webui/side_panel/bookmarks/bookmarks_page_handler.cc
-index 7b82a67f27fa896134d403e37951a6a272d7ce07..5939308f9e4fc3a8ad82a753ebb36dda23dba4fd 100644
+index 7b82a67f27fa896134d403e37951a6a272d7ce07..6083524c396ffac26a29852e9ca6cd587f9924ec 100644
 --- a/chrome/browser/ui/webui/side_panel/bookmarks/bookmarks_page_handler.cc
 +++ b/chrome/browser/ui/webui/side_panel/bookmarks/bookmarks_page_handler.cc
-@@ -404,7 +404,7 @@ std::vector<side_panel::mojom::BookmarksTreeNodePtr> ConstructMojoChildNodes(
+@@ -134,6 +134,7 @@ class BookmarksPageHandler::BookmarkContextMenu
+     if (bookmarks.size() == 1 && bookmarks.front()->is_url()) {
+       AddItem(IDC_BOOKMARK_BAR_OPEN_SPLIT_VIEW);
+     }
++    LUNAR_BOOKMARKS_SIDE_PANEL_MENU_ITEMS
+     AddSeparator(ui::NORMAL_SEPARATOR);
+ 
+     AddItem((bookmarks.size() == 1 && bookmarks.front()->is_folder()) ||
+@@ -404,7 +405,7 @@ std::vector<side_panel::mojom::BookmarksTreeNodePtr> ConstructMojoChildNodes(
  BookmarksPageHandler::BookmarksPageHandler(
      mojo::PendingReceiver<side_panel::mojom::BookmarksPageHandler> receiver,
      mojo::PendingRemote<side_panel::mojom::BookmarksPage> page,

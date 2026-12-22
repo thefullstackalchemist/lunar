@@ -8,6 +8,7 @@
 #include <algorithm>
 
 #include "components/bookmarks/browser/bookmark_node.h"
+#include "components/bookmarks/common/bookmark_bar_visibility_state.h"
 
 // Restores simplified modification date comparison to avoid changing the
 // default bookmark save location to "Other bookmarks" (`more_recently_modified`
@@ -19,6 +20,10 @@
   });                                                               \
   more_recently_modified;
 
+// Lunar: hide the bookmarks bar by default, including on the new tab page.
+#define kOnlyShowOnNtp kAlwaysHide
+
 #include <components/bookmarks/browser/bookmark_utils.cc>
 
+#undef kOnlyShowOnNtp
 #undef stable_sort

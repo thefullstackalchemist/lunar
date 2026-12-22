@@ -687,10 +687,16 @@ ui::ImageModel SidebarItemsContentsView::GetImageForBuiltInItems(
 #if BUILDFLAG(ENABLE_PLAYLIST)
     case sidebar::SidebarItem::BuiltInItemType::kPlaylist:
       return get_image_model(kLeoProductPlaylistIcon, state);
+#else
+    case sidebar::SidebarItem::BuiltInItemType::kPlaylist:  // Lunar: Notes.
+      return get_image_model(kLeoFileEditIcon, state);
 #endif
 #if BUILDFLAG(ENABLE_AI_CHAT)
     case sidebar::SidebarItem::BuiltInItemType::kChatUI:
       return get_image_model(kLeoProductBraveLeoIcon, state);
+#else
+    case sidebar::SidebarItem::BuiltInItemType::kChatUI:  // Lunar: Rover.
+      return get_image_model(kLunarRoverIcon, state);
 #endif
 #if BUILDFLAG(ENABLE_BRAVE_NEWS)
     case sidebar::SidebarItem::BuiltInItemType::kBraveNews:

@@ -17,6 +17,7 @@
 #include "brave/browser/ui/tabs/brave_tab_strip_model.h"
 #include "brave/browser/ui/tabs/public/vertical_tab_controller.h"
 #include "brave/grit/brave_generated_resources.h"
+#include "brave/lunar/browser/tabs/lunar_shred.h"
 #include "chrome/app/vector_icons/vector_icons.h"
 #include "chrome/browser/profiles/profile.h"
 #include "chrome/browser/sessions/tab_restore_service_factory.h"
@@ -147,6 +148,13 @@ void BraveTabMenuModel::Build(BrowserWindowInterface* browser_window,
 
     AddCheckItemWithStringId(TabStripModel::CommandShowVerticalTabs,
                              IDS_TAB_CXMENU_SHOW_VERTICAL_TABS);
+  }
+
+  // Lunar: "Close and shred site" right below "Close tab".
+  if (auto close_tab_index =
+          GetIndexOfCommandId(TabStripModel::CommandCloseTab)) {
+    InsertItemAt(*close_tab_index + 1, lunar::kCommandCloseAndShredSite,
+                 u"Close and shred site");
   }
 
   auto close_other_tabs_index =
